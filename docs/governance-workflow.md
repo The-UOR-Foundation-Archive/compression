@@ -1,3 +1,4 @@
+<!-- uorc:non-authoritative -->
 # Common governance workflow
 
 Source: owner-accepted Template seed/AGENTS.md at `3119807dca6f1d97b86383681eed714087bc6f6a`. Preserve existing byte-bound [AGENTS.md](../AGENTS.md) and native [VERIFICATION.md](../VERIFICATION.md); use [GOVERNANCE.md](../GOVERNANCE.md) for local authority.

@@ -1,3 +1,4 @@
+<!-- uorc:non-authoritative -->
 # Security policy
 
 ## Reporting vulnerabilities

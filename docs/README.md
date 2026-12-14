@@ -1,3 +1,4 @@
+<!-- uorc:non-authoritative -->
 # Architecture owner register
 
 Source-bound map at `81daca5974405cd17737d0a210880f1418957691`, not an authenticated appointment.

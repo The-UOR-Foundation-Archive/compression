@@ -1,3 +1,4 @@
+<!-- uorc:non-authoritative -->
 # Repository governance
 
 Apply the [Foundation Governance Framework](https://github.com/UOR-Foundation/.github/blob/main/governance/GOVERNANCE.md), section 6.3. The [common workflow](docs/governance-workflow.md) carries the accepted Template procedure without modifying byte-bound AGENTS.md.

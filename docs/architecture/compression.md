@@ -1,3 +1,4 @@
+<!-- uorc:non-authoritative -->
 # UORC Compression architecture
 
 Observed source boundaries at `81daca5974405cd17737d0a210880f1418957691`.
