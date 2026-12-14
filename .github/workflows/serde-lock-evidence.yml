@@ -1,0 +1,46 @@
+# Evidence-only branch; do not merge.
+name: serde lock rejection evidence
+on:
+  push:
+    branches: [ci/197-serde-lock-evidence]
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: f283062e5b9748357b90fb9d9c5eb7d8e9364d39
+          persist-credentials: false
+      - name: Exercise the failing lockfile negative and restored control
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = f283062e5b9748357b90fb9d9c5eb7d8e9364d39
+          image=$(node -p 'JSON.parse(require("fs").readFileSync("prismpm.lock")).sdk_image')
+          [[ "$image" =~ ^[a-z0-9.-]+(:[0-9]{1,5})?/[a-z0-9./_-]+@sha256:[0-9a-f]{64}$ ]]
+          docker pull "$image"
+          docker run --rm --user "$(id -u):$(id -g)" \
+            --volume "$PWD:$PWD" --workdir "$PWD" \
+            --env HOME=/tmp/prismpm-home --env PRISMPM_EPHEMERAL_HOME=1 \
+            --tmpfs /tmp:rw,exec,nosuid,size=4g \
+            "$image" bash -euc '
+              cargo fetch --locked
+              cargo metadata --locked --offline --format-version 1 >/dev/null
+              saved=$(mktemp)
+              cp Cargo.lock "$saved"
+              trap "cp \"$saved\" Cargo.lock; rm -f \"$saved\"" EXIT
+              rm Cargo.lock
+              if cargo metadata --locked --offline --format-version 1 >/tmp/lock-negative.log 2>&1; then
+                echo "Missing lock accepted"; exit 1
+              fi
+              cat /tmp/lock-negative.log
+              grep -E "lock file|lockfile|Cargo.lock" /tmp/lock-negative.log
+              if grep -Ei "is yanked|failed to select a version" /tmp/lock-negative.log; then exit 1; fi
+              cp "$saved" Cargo.lock
+              cargo metadata --locked --offline --format-version 1 >/dev/null
+              sha256sum Cargo.lock
+            '
+          git diff --exit-code HEAD --
