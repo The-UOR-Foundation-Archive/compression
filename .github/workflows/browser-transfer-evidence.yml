@@ -1,0 +1,38 @@
+# Evidence-only workflow; never merge this workflow.
+name: browser transfer acceptance evidence
+on:
+  push:
+    branches: [ci/198-browser-transfer-evidence]
+permissions:
+  contents: read
+jobs:
+  browser:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: 57cec5c3efcf9e35cb84f9ddede519b169815cd4
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Run the complete existing page-model acceptance
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = 57cec5c3efcf9e35cb84f9ddede519b169815cd4
+          node --check scripts/page-acceptance.mjs
+          node --version
+          google-chrome --version
+          cargo build --locked --release -p uorc-wasm --target wasm32-unknown-unknown
+          mkdir -p .tmp/bench
+          for f in bench.html bench.json bench.md; do printf 'benchmarks are published with each release\n' > ".tmp/bench/$f"; done
+          node scripts/site.mjs .tmp/site --wasm target/wasm32-unknown-unknown/release/uorc_wasm.wasm --version "$(git describe --tags --always)-dev" --bench .tmp/bench
+          node scripts/page-acceptance.mjs .tmp/site --chrome "$(command -v google-chrome)" --report .tmp/page-acceptance.json
+          git diff --exit-code HEAD --
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: page-acceptance
+          path: .tmp/page-acceptance.json
+          if-no-files-found: warn
+          retention-days: 30
