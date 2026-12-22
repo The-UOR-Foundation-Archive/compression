@@ -1,6 +1,8 @@
 <!-- @generated from src/Uorc/Specification.lex.tex and src/Uorc/Registry.lex.tex. -->
 <!-- Regenerate with `just model-write`; do not edit by hand. -->
 
+> **This repository has moved.** UORC development continues in the `compression/` folder of [UOR-Foundation/prism](https://github.com/UOR-Foundation/prism/tree/main/compression), which carries the history of this repository's `main`. Open new issues and pull requests there. This repository stays readable, read-only, for its issues, pull requests, branches and releases. Releases v0.1.0 to v0.6.0 and the browser client remain available from the links below.
+
 <picture>
   <source srcset="assets/readme-banner.webp" type="image/webp">
   <img src="assets/readme-banner.png" alt="UORC compression project banner">
