@@ -358,6 +358,8 @@ pub fn render_readme(graph: &AuthorityGraph) -> String {
         "<!-- Regenerate with `just model-write`; do not edit by hand. -->"
     );
     let _ = writeln!(out);
+    let _ = writeln!(out, "> **This repository has moved.** UORC development continues in the `compression/` folder of [UOR-Foundation/prism](https://github.com/UOR-Foundation/prism/tree/main/compression), which carries the history of this repository's `main`. Open new issues and pull requests there. This repository stays readable, read-only, for its issues, pull requests, branches and releases. Releases v0.1.0 to v0.6.0 and the browser client remain available from the links below.");
+    let _ = writeln!(out);
     let _ = writeln!(out, "<picture>");
     let _ = writeln!(
         out,
